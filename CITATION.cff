@@ -3,6 +3,7 @@ message: "If you use this code, please cite the paper below."
 title: "RuleVeto"
 type: software
 license: MIT
+repository-code: "https://github.com/ShivangamSoni/RuleVeto"
 authors:
   - family-names: "Soni"
     given-names: "Shivangam"
