@@ -53,11 +53,10 @@ pip install -r requirements.txt
 The model weights are downloaded from Hugging Face on first use, at fixed revisions:
 
 - Qwen/Qwen3-VL-4B-Instruct (ebb281ec70b05090aa6165b016eac8ec08e71b17)
-- OpenGVLab/ InternVL3_5-4B-HF
-  (6bd4487402110ef9889ba50eb7aefeb302526fed)
+- OpenGVLab/InternVL3_5-4B-HF (6bd4487402110ef9889ba50eb7aefeb302526fed)
 
-    both under the Apache 2.0 licence. EasyOCR downloads its English text
-    detector and recogniser the first time the counterfactual pictures are erased.
+Both are under the Apache 2.0 licence. EasyOCR downloads its English text detector and recogniser the first time the
+counterfactual pictures are erased.
 
 ## Data
 
@@ -77,9 +76,10 @@ data/
 ```
 
 MAMI (SemEval-2022 Task 5) and EXIST 2024 are available from their organisers. MAMI is shared on request for
-academic use, so the two files we built on it are shared the same way: once you have MAMI, ask the authors for
-`gold_predicates.jsonl` and `counterfactual_patches.csv`. The counterfactual pairs come as edit patches against the
-MAMI transcripts; with MAMI, the split table and the patches in place,
+academic use, so the two files we built on it are shared the same way: `gold_predicates.jsonl` and
+`counterfactual_patches.csv` are in a private data repository. Once you have MAMI, e-mail the corresponding author
+(see the paper) with your GitHub username to be given access. The counterfactual pairs come as edit patches against
+the MAMI transcripts; with MAMI, the split table and the patches in place,
 
 ```
 python scripts/edit_patches.py apply data/counterfactual_patches.csv
