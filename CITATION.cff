@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "RuleVeto"
+type: software
+license: MIT
+authors:
+  - family-names: "Soni"
+    given-names: "Shivangam"
+  - family-names: "Kumar"
+    given-names: "Amit"
+  - family-names: "Kanwar"
+    given-names: "Kushal"
+preferred-citation:
+  type: conference-paper
+  title: "When Self-Evidence Fails: Limits of Self-Verification in Vision-Language Models for Misogynous Meme Detection"
+  authors:
+    - family-names: "Soni"
+      given-names: "Shivangam"
+    - family-names: "Kumar"
+      given-names: "Amit"
+    - family-names: "Kanwar"
+      given-names: "Kushal"
+  collection-title: "Proceedings of the 2nd International Conference on Computational Techniques in Data Science (IICTDS 2026)"
+  conference:
+    name: "2nd International Conference on Computational Techniques in Data Science (IICTDS 2026)"
+  publisher:
+    name: "EAI"
+  notes: "To appear."

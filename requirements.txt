@@ -1,0 +1,21 @@
+# Python 3.12. The results were produced with these versions.
+# Install PyTorch for CUDA 12.4 first:
+#   pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+# then the rest:
+#   pip install -r requirements.txt
+torch==2.6.0
+torchvision==0.21.0
+transformers==5.9.0
+accelerate==1.14.0
+huggingface_hub==1.17.0
+tokenizers==0.22.2
+safetensors==0.7.0
+numpy==2.4.4
+pandas==3.0.2
+scikit-learn==1.8.0
+scipy==1.17.1
+pillow==12.2.0
+ImageHash==4.3.2
+# only for erasing the text from the counterfactual pictures (scripts/build_counterfactuals.py erase)
+easyocr==1.7.2
+opencv-python-headless==4.13.0.92

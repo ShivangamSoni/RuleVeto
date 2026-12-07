@@ -1,0 +1,13 @@
+# Datasets, obtained from their organisers, and everything the scripts write
+data/
+work/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Local settings and keys
+.env

@@ -1,0 +1,163 @@
+{
+ "about": {
+  "VLM": "Qwen/Qwen3-VL-4B-Instruct",
+  "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "fitted on": "the VLM's answers for 9000 MAMI training memes",
+  "prompt template": "default",
+  "questions": "ruleveto/prompts.py"
+ },
+ "rulenet": {
+  "monotone": true,
+  "leak_used": true,
+  "t_in": [
+   "TargetsWomen",
+   "TargetsWomen_aimed",
+   "TargetsWomen_joke",
+   "depicts_woman",
+   "GeneralizesGender"
+  ],
+  "h_in": {
+   "shaming": [
+    "ShamesWomen",
+    "DerogatoryFraming",
+    "shaming"
+   ],
+   "stereotype": [
+    "StereotypeClaim",
+    "GeneralizesGender",
+    "stereotype",
+    "StereotypeClaim_endorse"
+   ],
+   "objectification": [
+    "ObjectifiesWomen",
+    "objectification",
+    "depicts_revealing_clothing_or_nudity",
+    "depicts_body_part_focus"
+   ],
+   "violence": [
+    "ThreatensViolence",
+    "violence",
+    "depicts_violence_cue"
+   ]
+  },
+  "mu": {
+   "TargetsWomen": 0.15041187491315472,
+   "TargetsWomen_aimed": -1.9930446546915515,
+   "TargetsWomen_joke": 1.529378360969654,
+   "depicts_woman": -4.323689535311713,
+   "GeneralizesGender": -9.456489430997404,
+   "ShamesWomen": -4.487939678288688,
+   "DerogatoryFraming": -2.0475823403130384,
+   "shaming": -5.905724906963453,
+   "StereotypeClaim": -4.858278752667632,
+   "stereotype": 3.53635407934224,
+   "StereotypeClaim_endorse": -11.309529387488045,
+   "ObjectifiesWomen": -0.35607396518734924,
+   "objectification": -0.3567209838192903,
+   "depicts_revealing_clothing_or_nudity": -9.667968446260597,
+   "depicts_body_part_focus": -5.3143458354171305,
+   "ThreatensViolence": -10.263009394609519,
+   "violence": -10.263122870529914,
+   "depicts_violence_cue": -10.345638896022377
+  },
+  "sd": {
+   "TargetsWomen": 8.054194661765331,
+   "TargetsWomen_aimed": 5.281581374574539,
+   "TargetsWomen_joke": 8.416873452680882,
+   "depicts_woman": 9.95633542495139,
+   "GeneralizesGender": 6.043542501331483,
+   "ShamesWomen": 9.125036266444349,
+   "DerogatoryFraming": 9.201510442558511,
+   "shaming": 8.659588220208741,
+   "StereotypeClaim": 7.33599910683791,
+   "stereotype": 9.816396350285208,
+   "StereotypeClaim_endorse": 3.1566756230320543,
+   "ObjectifiesWomen": 11.174944989672367,
+   "objectification": 11.175694842292819,
+   "depicts_revealing_clothing_or_nudity": 7.381014964496239,
+   "depicts_body_part_focus": 6.957908660576606,
+   "ThreatensViolence": 6.315377613330753,
+   "violence": 6.311220079505931,
+   "depicts_violence_cue": 6.301765122117884
+  },
+  "params": {
+   "aT": [
+    0.6357895966841105,
+    -0.47516755961268786,
+    -0.1865062693443244,
+    0.41360768181546376,
+    0.1498159653216852
+   ],
+   "bT": [
+    1.3018652030610367
+   ],
+   "leak": [
+    -22.245899139348772
+   ],
+   "a_shaming": [
+    -0.14909095977605866,
+    -31.66097381737277,
+    -0.678023573655287
+   ],
+   "b_shaming": [
+    -1.9626581739559275
+   ],
+   "a_stereotype": [
+    0.5436930061034708,
+    -1.225264165648566,
+    -20.893554259563224,
+    -25.587112030943214
+   ],
+   "b_stereotype": [
+    -0.6361634819856151
+   ],
+   "a_objectification": [
+    -0.403841527028979,
+    -0.40106486016180765,
+    -0.28042386297246535,
+    -0.9015201740597214
+   ],
+   "b_objectification": [
+    -1.4587462737212349
+   ],
+   "a_violence": [
+    -1.0011283874615466,
+    -1.0595342661587381,
+    -1.304414632219089
+   ],
+   "b_violence": [
+    -2.180086067032273
+   ]
+  }
+ },
+ "gate for positive labels": {
+  "mean": [
+   7.942536528164156,
+   1.1578838378637262
+  ],
+  "scale": [
+   4.34457131036214,
+   1.3202426697123066
+  ],
+  "coef": [
+   0.03219319264466734,
+   -1.4970605554871501
+  ],
+  "intercept": -1.2901028438963091
+ },
+ "gate for negative labels": {
+  "mean": [
+   9.484201434439889,
+   -3.0198432686427625
+  ],
+  "scale": [
+   4.906752594995733,
+   2.2103751258659723
+  ],
+  "coef": [
+   -0.05679615172652801,
+   2.644927577840826
+  ],
+  "intercept": -3.3780069877186536
+ }
+}

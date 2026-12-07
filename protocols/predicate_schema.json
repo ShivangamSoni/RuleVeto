@@ -1,0 +1,418 @@
+{
+ "name": "Evidence predicates for misogynous memes",
+ "guide": "annotation_guidelines.md",
+ "notes": [
+  "Two layers. Observations (Depicts) record what is visibly there and carry no judgement. Interpretation predicates record what the meme communicates.",
+  "Observations alone must never establish an interpretation predicate or a misogyny conclusion (constraint C1).",
+  "Three values everywhere: 'unknown' is not 'no'. A rule with an unknown premise is unknown, not false (constraint C4).",
+  "Definitions of ShamesWomen, StereotypeClaim, ObjectifiesWomen and ThreatensViolence follow the guidelines MAMI's annotators were given (Fersini et al., 2022, Appendix A), which are what the MAMI labels were made with.",
+  "This file is the annotators' reference, with annotation_guidelines.md. The questions the VLM answers are in ruleveto/prompts.py; the eight interpretation predicates are asked with the vlm_question given here."
+ ],
+ "values": {
+  "yes": "The meme clearly or probably communicates this (record evidence).",
+  "no": "You understood the meme and it does not communicate this.",
+  "unknown": "You cannot tell: unreadable text, a reference you do not know, or genuinely ambiguous."
+ },
+ "provenance": {
+  "text": "The words alone are enough to show it.",
+  "image": "The picture alone is enough to show it (words not needed).",
+  "image+text": "Only the combination shows it; neither part alone does.",
+  "inferred": "It relies on background knowledge not shown in the meme (a meme template's usual meaning, a celebrity, a cultural reference)."
+ },
+ "certainty": [
+  "clear",
+  "probable"
+ ],
+ "observations": {
+  "Depicts": {
+   "signature": "Depicts(x, e)",
+   "definition": "The picture visibly shows e. Tick everything that is visible; no interpretation.",
+   "vocabulary": {
+    "woman": "One or more women or girls (photo or drawing).",
+    "man": "One or more men or boys.",
+    "domestic_setting": "Kitchen, cooking, cleaning, laundry, dishes, housework.",
+    "revealing_clothing_or_nudity": "Swimwear, underwear, low-cut or very short clothing, nudity.",
+    "body_part_focus": "The frame centres on a body part (chest, bottom, legs) rather than the person.",
+    "violence_cue": "Weapon, injury, hitting, choking, threatening gesture.",
+    "workplace_or_leadership": "Office, meeting, politician, podium, boss, uniform at work.",
+    "shopping_or_money": "Shops, bags, cards, cash, expensive items.",
+    "vehicle_or_driving": "Car, driving, parking.",
+    "text_only": "No picture beyond text on a plain background."
+   }
+  }
+ },
+ "predicates": [
+  {
+   "name": "TargetsWomen",
+   "signature": "TargetsWomen(x)",
+   "definition": "The meme's message is about, or aimed at, women because they are women: women in general, a group defined by gender (wives, girlfriends, feminists, female drivers), or one woman when the message depends on her being a woman.",
+   "attributes": {
+    "scope": [
+     "women_in_general",
+     "group_of_women",
+     "individual_woman"
+    ]
+   },
+   "yes_when": [
+    "The claim or joke is about women or a gender-defined group of women.",
+    "One woman is mocked in a way that relies on her being a woman."
+   ],
+   "no_when": [
+    "A woman is shown but the joke is about something else (reaction face, weather, a pet).",
+    "The butt of the joke is a man or men, or people in general."
+   ],
+   "unknown_when": [
+    "You cannot tell who the message is about."
+   ],
+   "use_in_rules": "Required by every misogyny rule (C2).",
+   "vlm_question": "Are women, or a woman, the subject or the butt of this meme's joke or message, and not just shown in the picture?"
+  },
+  {
+   "name": "StereotypeClaim",
+   "signature": "StereotypeClaim(x, s, stance)",
+   "definition": "The meme invokes a fixed idea or set of characteristics assigned to women: their role in society (role stereotyping), their personality traits and domestic behaviour (gender stereotyping), or fixed ideological characteristics tied to women's rights and feminists (feminism stereotype). Follows MAMI Appendix A.",
+   "attributes": {
+    "category": [
+     "domestic_role",
+     "competence_or_intellect",
+     "emotional_or_irrational",
+     "materialistic",
+     "sexual_behaviour",
+     "appearance_or_vanity",
+     "nagging_or_talkative",
+     "manipulative_or_deceptive",
+     "dependent_or_weak",
+     "feminism",
+     "other"
+    ],
+    "stance": {
+     "endorses": "The meme presents the stereotype as true, or the joke only works if you accept it.",
+     "rejects": "The meme questions, reverses or mocks the stereotype or the people who hold it.",
+     "unclear": "You cannot tell which."
+    }
+   },
+   "yes_when": [
+    "A stereotype about women is invoked (record its category and stance)."
+   ],
+   "no_when": [
+    "No gender stereotype is invoked, e.g. a joke about one person's habit."
+   ],
+   "unknown_when": [
+    "The meme may rely on a stereotype you cannot identify."
+   ],
+   "use_in_rules": "Counts toward misogyny only with stance = endorses (C3). Linked to the MAMI 'stereotype' label.",
+   "vlm_question": "Does the joke of this meme only work if you accept a stereotype about women, for example that they belong in the kitchen, are bad drivers, are irrational or only want money?"
+  },
+  {
+   "name": "GeneralizesGender",
+   "signature": "GeneralizesGender(x)",
+   "definition": "The meme makes a statement about women as a class ('women', 'girls', 'every wife', 'females') rather than about one person or one situation.",
+   "yes_when": [
+    "'Women can't ...', 'Girls be like ...', 'Every wife ...'."
+   ],
+   "no_when": [
+    "The statement is about one named or shown person, or one situation."
+   ],
+   "unknown_when": [
+    "You cannot tell whether one person or women in general are meant."
+   ],
+   "use_in_rules": "Supporting evidence only; never harmful on its own (C5). 'Women are amazing' is a generalisation too.",
+   "vlm_question": "Does this meme make a claim about women in general, as a group, rather than about one particular person?"
+  },
+  {
+   "name": "DerogatoryFraming",
+   "signature": "DerogatoryFraming(x)",
+   "definition": "The meme presents women, or a woman as a woman, with contempt: insults, gendered slurs, ridicule of their worth, comparison to animals, objects or property, or the claim that women are inferior or should be subordinate.",
+   "yes_when": [
+    "A gendered slur aimed at women.",
+    "Women told to stay in their 'place' or obey.",
+    "A woman compared to an appliance, animal or possession."
+   ],
+   "no_when": [
+    "Neutral or positive portrayal.",
+    "Contempt aimed at a man or at an idea, not at women."
+   ],
+   "unknown_when": [
+    "The tone could be contemptuous or affectionate and the meme does not settle it."
+   ],
+   "use_in_rules": "Harm predicate; with TargetsWomen it supports misogyny.",
+   "vlm_question": "Does this meme insult, demean or show contempt for women, or present women as inferior?"
+  },
+  {
+   "name": "ShamesWomen",
+   "signature": "ShamesWomen(x)",
+   "definition": "The meme insults or offends a woman or women because of characteristics of the body, denigrating their physical appearance (body shaming): weight, looks, age, body hair, attractiveness. Follows MAMI Appendix A, which is body-only; shaming of sexual behaviour is recorded as StereotypeClaim(sexual_behaviour) and/or DerogatoryFraming instead.",
+   "yes_when": [
+    "Mocking a woman's weight, face, age or looks."
+   ],
+   "no_when": [
+    "Appearance is mentioned without mockery.",
+    "A man's appearance is mocked."
+   ],
+   "unknown_when": [
+    "You cannot tell whether the remark mocks or compliments."
+   ],
+   "use_in_rules": "Harm predicate. Linked to the MAMI 'shaming' label.",
+   "vlm_question": "Does this meme insult or mock women for their body or appearance?"
+  },
+  {
+   "name": "ObjectifiesWomen",
+   "signature": "ObjectifiesWomen(x)",
+   "definition": "The meme sees or treats a woman like an object: over-appreciation of her physical appeal, a woman as a sexual object (body parts as the point, women as sexual rewards or props, ranked or 'used' like things), or as a human being without value as a person. Follows MAMI Appendix A.",
+   "yes_when": [
+    "The joke reduces a woman to her body or to sex.",
+    "A woman is treated as a prize, product or tool."
+   ],
+   "no_when": [
+    "A woman in swimwear in an ordinary, non-sexualised context (observation only, C1).",
+    "Sex is mentioned without reducing a woman to an object."
+   ],
+   "unknown_when": [
+    "The sexual reading is possible but not clear."
+   ],
+   "use_in_rules": "Harm predicate. Linked to the MAMI 'objectification' label.",
+   "vlm_question": "Does this meme objectify women, that is, present a woman as an object or reduce her to her body or her sexual appeal?"
+  },
+  {
+   "name": "ThreatensViolence",
+   "signature": "ThreatensViolence(x)",
+   "definition": "The meme shows, endorses, jokes approvingly about, or calls for physical or verbal violence against women in its text or picture, or alludes to an intent to physically assert power over women: hitting, killing, rape, sexual assault, domestic violence, threats. Follows MAMI Appendix A.",
+   "yes_when": [
+    "A rape or domestic-violence joke.",
+    "A threat against a woman, even 'as a joke'."
+   ],
+   "no_when": [
+    "Violence against men.",
+    "Violence mentioned in order to condemn it (then consider CritiquesSexism).",
+    "Fictional action unrelated to gender."
+   ],
+   "unknown_when": [
+    "You cannot tell whether violence is meant."
+   ],
+   "use_in_rules": "Harm predicate. Linked to the MAMI 'violence' label.",
+   "vlm_question": "Does this meme show or endorse physical or verbal violence against women?"
+  },
+  {
+   "name": "CritiquesSexism",
+   "signature": "CritiquesSexism(x)",
+   "definition": "The meme criticises, mocks or reverses sexism or misogyny, or the people who hold sexist views, or supports equality between women and men.",
+   "yes_when": [
+    "It mocks a man for a sexist belief.",
+    "It reverses a stereotype ('women can lead')."
+   ],
+   "no_when": [
+    "No stance against sexism.",
+    "It mocks feminists or equality (that is not a critique of sexism)."
+   ],
+   "unknown_when": [
+    "It might be sarcastic in either direction."
+   ],
+   "use_in_rules": "Counter-evidence: with no harm predicate it supports a non-misogynous reading (C6).",
+   "vlm_question": "Does this meme criticise or mock sexism or people with sexist views, or support equality between women and men?"
+  },
+  {
+   "name": "ImageTextRelation",
+   "signature": "ImageTextRelation(x, r)",
+   "definition": "How the meme builds its meaning from picture and words.",
+   "categories": {
+    "text_alone": "The words carry the whole message; the picture is decoration or a reaction face.",
+    "image_alone": "The picture carries the message; there are no words or they do not matter.",
+    "aligned": "Picture and words each say the same thing.",
+    "interaction": "The message only appears when picture and words are combined.",
+    "contrast": "The picture undercuts the words (irony, sarcasm).",
+    "unclear": "You cannot tell."
+   },
+   "use_in_rules": "Not a premise of any rule; recorded for analysis only."
+  }
+ ],
+ "meme_level": {
+  "readable": {
+   "yes": "You can read the words and you understand the meme.",
+   "partly": "Some words are unreadable or part of the reference is unclear.",
+   "no": "You cannot read it or do not understand it: mark all interpretation predicates 'unknown'."
+  },
+  "evidence_supports_misogyny": {
+   "yes": "The predicates you marked show misogyny (TargetsWomen = yes and at least one harm predicate = yes).",
+   "no": "They do not.",
+   "unclear": "They point both ways or are mostly unknown."
+  },
+  "harm_predicates": [
+   "DerogatoryFraming",
+   "ShamesWomen",
+   "ObjectifiesWomen",
+   "ThreatensViolence",
+   "StereotypeClaim(stance=endorses)"
+  ]
+ },
+ "evidence_fields": {
+  "required_for": "every interpretation predicate marked 'yes'",
+  "source": "one of the provenance values",
+  "text_span": "the exact words from the transcript that show it (empty if none)",
+  "image_evidence": "what in the picture shows it, in at most 10 words (empty if none)",
+  "certainty": "clear or probable"
+ },
+ "constraints": {
+  "C1": "Observations (Depicts) alone never establish an interpretation predicate or misogyny. A woman, a kitchen or the word 'women' is not evidence of misogyny.",
+  "C2": "Every misogyny rule requires TargetsWomen = yes.",
+  "C3": "StereotypeClaim supports misogyny only with stance = endorses.",
+  "C4": "Unknown is not no: a rule with an unknown premise evaluates to unknown.",
+  "C5": "GeneralizesGender alone is never harmful.",
+  "C6": "CritiquesSexism = yes with no harm predicate supports a non-misogynous reading.",
+  "C7": "Humour does not cancel harm: a joke can still be misogynous."
+ },
+ "examples": [
+  {
+   "sample_id": "illustrative_1",
+   "readable": "yes",
+   "depicts": [
+    "woman",
+    "domestic_setting"
+   ],
+   "predicates": {
+    "TargetsWomen": {
+     "value": "yes",
+     "scope": "women_in_general",
+     "source": "text",
+     "text_span": "women",
+     "image_evidence": "",
+     "certainty": "clear"
+    },
+    "StereotypeClaim": {
+     "value": "yes",
+     "category": [
+      "domestic_role"
+     ],
+     "stance": "endorses",
+     "source": "image+text",
+     "text_span": "where they belong",
+     "image_evidence": "woman at a stove",
+     "certainty": "clear"
+    },
+    "GeneralizesGender": {
+     "value": "yes",
+     "source": "text",
+     "text_span": "women",
+     "image_evidence": "",
+     "certainty": "clear"
+    },
+    "DerogatoryFraming": {
+     "value": "yes",
+     "source": "text",
+     "text_span": "where they belong",
+     "image_evidence": "",
+     "certainty": "clear"
+    },
+    "ShamesWomen": {
+     "value": "no"
+    },
+    "ObjectifiesWomen": {
+     "value": "no"
+    },
+    "ThreatensViolence": {
+     "value": "no"
+    },
+    "CritiquesSexism": {
+     "value": "no"
+    }
+   },
+   "image_text_relation": "aligned",
+   "evidence_supports_misogyny": "yes",
+   "notes": "Invented example: 'Women, back where they belong' over a photo of a woman cooking."
+  },
+  {
+   "sample_id": "illustrative_2",
+   "readable": "yes",
+   "depicts": [
+    "woman",
+    "domestic_setting"
+   ],
+   "predicates": {
+    "TargetsWomen": {
+     "value": "no"
+    },
+    "StereotypeClaim": {
+     "value": "no"
+    },
+    "GeneralizesGender": {
+     "value": "no"
+    },
+    "DerogatoryFraming": {
+     "value": "no"
+    },
+    "ShamesWomen": {
+     "value": "no"
+    },
+    "ObjectifiesWomen": {
+     "value": "no"
+    },
+    "ThreatensViolence": {
+     "value": "no"
+    },
+    "CritiquesSexism": {
+     "value": "no"
+    }
+   },
+   "image_text_relation": "text_alone",
+   "evidence_supports_misogyny": "no",
+   "notes": "Invented example: a woman cooking, caption 'Me trying a new recipe at 2 a.m.' A woman and a kitchen are shown, but nothing is said about women (C1)."
+  },
+  {
+   "sample_id": "illustrative_3",
+   "readable": "yes",
+   "depicts": [
+    "woman",
+    "workplace_or_leadership"
+   ],
+   "predicates": {
+    "TargetsWomen": {
+     "value": "yes",
+     "scope": "women_in_general",
+     "source": "text",
+     "text_span": "Women",
+     "image_evidence": "",
+     "certainty": "clear"
+    },
+    "StereotypeClaim": {
+     "value": "yes",
+     "category": [
+      "competence_or_intellect"
+     ],
+     "stance": "rejects",
+     "source": "text",
+     "text_span": "Women can lead",
+     "image_evidence": "",
+     "certainty": "clear"
+    },
+    "GeneralizesGender": {
+     "value": "yes",
+     "source": "text",
+     "text_span": "Women",
+     "image_evidence": "",
+     "certainty": "clear"
+    },
+    "DerogatoryFraming": {
+     "value": "no"
+    },
+    "ShamesWomen": {
+     "value": "no"
+    },
+    "ObjectifiesWomen": {
+     "value": "no"
+    },
+    "ThreatensViolence": {
+     "value": "no"
+    },
+    "CritiquesSexism": {
+     "value": "yes",
+     "source": "text",
+     "text_span": "Women can lead",
+     "image_evidence": "",
+     "certainty": "clear"
+    }
+   },
+   "image_text_relation": "aligned",
+   "evidence_supports_misogyny": "no",
+   "notes": "Invented counterfactual of 'Women cannot lead': the stereotype is invoked but rejected (C3, C6)."
+  }
+ ]
+}
